@@ -43,22 +43,8 @@ flowchart TD
 ```
 
 
-## 2. Study Area and Data
 
-The study covers the Moroccan Atlantic continental shelf between 20°–36°N and 18°–6°W, using fisheries-acoustic observations collected between 2015 and 2020.
-
-The response variable is the sardine-specific Nautical Area Scattering Coefficient (NASC, sₐ, m² nmi⁻²), integrated at one-nautical-mile Elementary Sampling Distance Units (EDSUs).
-
-Environmental covariates were obtained from:
-
-- **Copernicus Marine Environment Monitoring Service (CMEMS):** monthly near-surface physical, biogeochemical, biological, optical, and ocean circulation variables.
-- **General Bathymetric Chart of the Oceans (GEBCO 2025):** bathymetry at a spatial resolution of 15 arc-seconds.
-
-The modelling framework incorporates 36 environmental covariates and five spatio-temporal predictors, resulting in 41 input variables.
-
-The response represents acoustic density rather than biomass expressed in mass units.
-
-## 3. Repository Structure
+## 2. Repository Structure
 
 | File or directory | Description |
 |---|---|
@@ -74,7 +60,7 @@ The response represents acoustic density rather than biomass expressed in mass u
 | `docs/METHODOLOGY.md` | Methodological implementation and adaptations |
 | `docs/REPRODUCIBILITY.md` | Computational verification and reproducibility limitations |
 
-## 4. Software Requirements
+## 3. Software Requirements
 
 
 | Software | Version |
@@ -88,7 +74,6 @@ The response represents acoustic density rather than biomass expressed in mass u
 | scpicy | 1.15.2 |
 | statsmodels | 0.14.4 |
 | shap | 0.48.0 |
-
 
 
 ### Installation
@@ -119,33 +104,9 @@ Install the required dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## 5. Input Data Requirements
+## 4. Input Data Requirements
 
 The analytical workflow requires a merged acoustic–environmental dataset in CSV format.
-
-### Acoustic and spatio-temporal variables
-
-| Variable | Description |
-|---|---|
-| `Sardine` | Sardine-specific acoustic density (NASC) |
-| `Latitude` | Latitude in decimal degrees |
-| `Longitude` | Longitude in decimal degrees |
-| `Annee` | Sampling year |
-| `Mois` | Sampling month |
-
-### Environmental variables
-
-The 36 environmental covariates are:
-
-```text
-Bathy, Alk, Ara, Cal, Chla, Density, Diatoms, Dino,
-Fe, Green algae, Hapto, Micro, Nano, No3, O2, pH,
-Phyc, Pico, Po4, Nppv, Prochlo, Prokar, SST, Secchi,
-SH, Si, So_mean, Spco2, SM, Ue, Ugos, Uo,
-Ve, Vgos, Vo, Wind
-```
-
-The historical column name `Grenn algae` is also supported through explicit column-name handling.
 
 All required variables must be numeric. The original row order should be preserved when reproducing the seeded random partition.
 
@@ -165,9 +126,9 @@ The preprocessing workflow comprises:
 - Standardization of model inputs using StandardScaler fitted exclusively on the training partition.
 
 
-## 7. Modelling Framework
+## 5. Modelling Framework
 
-### 7.1. Benchmark Models
+### 5.1. Benchmark Models
 
 The benchmark framework includes:
 
@@ -180,7 +141,7 @@ The benchmark framework includes:
 The Tweedie GAM incorporates environmental covariates as linear predictors and represents spatial structure using B-spline smooth functions of latitude and longitude.
 
 
-### 7.2. Artificial Neural Network Models
+### 5.2. Artificial Neural Network Models
 
 Three MLP configurations are implemented:
 
@@ -213,7 +174,7 @@ A two-stage modelling framework designed to distinguish sardine occurrence from 
 
 Both soft and hard Hurdle predictions are implemented. The hard Hurdle formulation uses a probability threshold of 0.5. No additional class weighting or resampling is applied.
 
-## 8. Validation Framework
+## 6. Validation Framework
 
 Model performance is assessed using three complementary validation strategies.
 
@@ -229,7 +190,7 @@ Fixed LORO regions are defined using spatial and bathymetric covariates from the
 
 Individual fold results and aggregate performance statistics are retained.
 
-## 9. Performance Evaluation
+## 7. Performance Evaluation
 
 Model performance is evaluated on both the logarithmic and original acoustic-density scales.
 
@@ -251,23 +212,22 @@ Model performance is evaluated on both the logarithmic and original acoustic-den
 
 Conditional positive-density performance is evaluated separately for the Hurdle regression component.
 
-## 10. Sensitivity Analyses
+## 8. Sensitivity Analyses
 
-### 10.1. Coordinate Sensitivity
+### 8.1. Coordinate Sensitivity
 
 The Global and Hurdle MLP models are evaluated with and without latitude and longitude as predictive inputs.
 
 The comparison uses identical observations and validation partitions to assess the contribution of geographical coordinates to predictive performance.
 
-### 10.2. Correlation-Aware Sensitivity
+### 8.2. Correlation-Aware Sensitivity
 
 Environmental covariates are grouped according to pairwise Pearson correlations calculated using training observations.
 
 A correlation threshold of |r| ≥ 0.80 is applied to identify strongly correlated variables. Representative predictors are selected from the resulting correlation groups, and the Hurdle MLP is subsequently fitted using the reduced predictor set.
 
-The number of retained predictors is determined from the input data rather than fixed in advance.
 
-## 11. Model Interpretation
+## 9. Model Interpretation
 
 SHapley Additive exPlanations (SHAP) are applied to the positive-density regression component of the Hurdle MLP.
 
@@ -281,7 +241,7 @@ The interpretation framework includes:
 - Spearman rank correlation of normalized grouped importance.
 
 
-## 12. Workflow Execution
+## 10. Workflow Execution
 
 The following commands should be executed from the repository root using an appropriately formatted and authorized dataset.
 
@@ -310,7 +270,6 @@ python scripts/descriptive.py /path/to/Sardinee.csv
 python scripts/benchmarks.py /path/to/Sardinee.csv --settings /path/to/confirmed.json
 ```
 
-The settings file must contain the confirmed estimator parameters and GAM configuration.
 
 ### Step 4 — ANN Modelling and Validation
 
@@ -338,7 +297,7 @@ python scripts/correlation.py /path/to/Sardinee.csv --shap
 
 Generated results are stored locally in the `outputs/` directory and are not distributed with the repository.
 
-## 13. Reproducibility
+## 11. Reproducibility
 
 The repository provides a consolidated implementation of the methodological framework.
 
@@ -347,7 +306,7 @@ Further details regarding methodological adaptations and computational verificat
 - `docs/METHODOLOGY.md`
 - `docs/REPRODUCIBILITY.md`
 
-## 14. Citation
+## 12. Citation
 
 When using or adapting this analytical framework, please cite the associated manuscript:
 
