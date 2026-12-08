@@ -10,6 +10,39 @@ The analytical framework includes environmental data matching, data preprocessin
 
 The scripts have been organized and adapted from the original Jupyter notebooks and the documented methodology to facilitate methodological transparency, reproducibility, and reuse.
 
+
+### Analytical workflow
+
+```mermaid
+flowchart TD
+    A["Fisheries-acoustic surveys<br/>NASC at 1 NM EDSUs"]
+    B["CMEMS environmental covariates<br/>and GEBCO bathymetry"]
+    A --> C["Environmental matching<br/>Monthly alignment and IDW"]
+    B --> C
+    C --> D["Merged acoustic-environmental dataset"]
+    D --> E["Data preprocessing<br/>Quality control, log1p and month encoding"]
+    E --> F["Descriptive analysis"]
+    E --> G["Validation partitions<br/>Random 80/20, LOYO and LORO"]
+    G --> H["Training-fold preprocessing<br/>Input standardization"]
+    H --> I["Benchmark models<br/>DT, RF, SVR, MLP and Tweedie GAM"]
+    H --> J["ANN models<br/>Global, Hybrid and Hurdle MLP"]
+    I --> K["Performance evaluation<br/>Regression and classification metrics"]
+    J --> K
+    J --> L["Coordinate sensitivity"]
+    H --> M["Correlation-aware sensitivity<br/>Full vs reduced predictors"]
+    M --> N["SHAP interpretation<br/>Positive-density regression"]
+
+    classDef input fill:#E1F1FA,stroke:#397C9C,color:#173B50
+    classDef process fill:#EAF3F0,stroke:#528C80,color:#214B43
+    classDef model fill:#E8ECFA,stroke:#6477AD,color:#27375D
+    classDef output fill:#F8F0DF,stroke:#A58A4C,color:#5E4820
+    class A,B input
+    class C,D,E,G,H process
+    class I,J,M model
+    class F,K,L,N output
+```
+
+
 ## 2. Study Area and Data
 
 The study covers the Moroccan Atlantic continental shelf between 20°–36°N and 18°–6°W, using fisheries-acoustic observations collected between 2015 and 2020.
