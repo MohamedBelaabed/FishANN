@@ -261,38 +261,38 @@ This component is optional when the original merged dataset is available.
 ### Step 2 — Descriptive Analysis
 
 ```bash
-python scripts/descriptive.py /path/to/Sardinee.csv
+python scripts/descriptive.py /path/to/dataset.csv
 ```
 
 ### Step 3 — Benchmark Models
 
 ```bash
-python scripts/benchmarks.py /path/to/Sardinee.csv --settings /path/to/confirmed.json
+python scripts/benchmarks.py /path/to/dataset.csv --settings /path/to/confirmed.json
 ```
 
 
 ### Step 4 — ANN Modelling and Validation
 
 ```bash
-python scripts/workflow.py /path/to/Sardinee.csv
+python scripts/workflow.py /path/to/dataset.csv
 ```
 
 To execute only the random validation:
 
 ```bash
-python scripts/workflow.py /path/to/Sardinee.csv --schemes Random
+python scripts/workflow.py /path/to/dataset.csv --schemes Random
 ```
 
 ### Step 5 — Correlation Sensitivity
 
 ```bash
-python scripts/correlation.py /path/to/Sardinee.csv
+python scripts/correlation.py /path/to/dataset.csv
 ```
 
 ### Step 6 — SHAP Interpretation
 
 ```bash
-python scripts/correlation.py /path/to/Sardinee.csv --shap
+python scripts/correlation.py /path/to/dataset.csv --shap
 ```
 
 Generated results are stored locally in the `outputs/` directory and are not distributed with the repository.
