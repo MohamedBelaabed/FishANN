@@ -1,0 +1,14 @@
+{
+  "DecisionTree": {"max_depth": 12, "min_samples_leaf": 5, "random_state": 42},
+  "RandomForest": {"n_estimators": 300, "max_depth": 20, "min_samples_leaf": 3, "random_state": 42, "n_jobs": -1},
+  "SVR": {"kernel": "rbf", "C": 10.0, "epsilon": 0.1, "gamma": "scale"},
+  "var_powers": [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7],
+  "glm_response": "raw",
+  "gam_response": "raw",
+  "glm_features": ["Mois", "SST", "Chla", "No3", "O2", "Po4", "Secchi", "Density", "Alk", "Wind"],
+  "glm_scaler": "robust",
+  "glm_intercept": true,
+  "gam_intercept": true,
+  "tweedie_eql": false,
+  "gam_alpha": 0.0
+}

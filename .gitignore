@@ -1,0 +1,36 @@
+# Research data and restricted datasets
+data/
+*.csv
+*.nc
+*.nc4
+*.xls
+*.xlsx
+*.parquet
+
+# Trained models and serialized objects
+*.pkl
+*.joblib
+*.npy
+*.npz
+
+# Generated results and scientific figures
+outputs/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.html
+*.svg
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+
+# Environment and credentials
+.env
+.venv/
+venv/
+
+# Operating system files
+.DS_Store
+Thumbs.db
